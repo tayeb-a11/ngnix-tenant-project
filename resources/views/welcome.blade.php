@@ -1,925 +1,283 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="fr">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Cokitana - Welcome</title>
-    <link rel="icon" type="image/png" href="logo.webp">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        body {
-            font-family: 'Inter', sans-serif;
-            background: linear-gradient(135deg, #f1f5fd 0%, #e3ebfa 30%, #d4e2f7 70%, #c5d9f4 100%);
-            min-height: 100vh;
-            overflow-x: hidden;
-            position: relative;
-        }
-
-        /* Animated background elements */
-        body::before {
-            content: '';
-            position: fixed;
-            top: -50%;
-            left: -50%;
-            width: 200%;
-            height: 200%;
-            background: radial-gradient(circle, rgba(73, 102, 247, 0.1) 1px, transparent 1px);
-            background-size: 50px 50px;
-            animation: backgroundMove 20s linear infinite;
-            z-index: -1;
-        }
-
-        @keyframes backgroundMove {
-            0% { transform: translate(0, 0) rotate(0deg); }
-            100% { transform: translate(-50px, -50px) rotate(360deg); }
-        }
-
-        /* Floating shapes */
-        .floating-shape {
-            position: absolute;
-            background: rgba(73, 102, 247, 0.2);
-            border-radius: 50%;
-            animation: float 6s ease-in-out infinite;
-            z-index: -1;
-        }
-
-        .floating-shape:nth-child(1) {
-            width: 100px;
-            height: 100px;
-            top: 20%;
-            left: 10%;
-            animation-delay: 0s;
-        }
-
-        .floating-shape:nth-child(2) {
-            width: 60px;
-            height: 60px;
-            top: 60%;
-            right: 10%;
-            animation-delay: 2s;
-        }
-
-        .floating-shape:nth-child(3) {
-            width: 80px;
-            height: 80px;
-            bottom: 20%;
-            left: 20%;
-            animation-delay: 4s;
-        }
-
-        @keyframes float {
-            0%, 100% { transform: translateY(0px) rotate(0deg); }
-            50% { transform: translateY(-20px) rotate(180deg); }
-        }
-
-        /* Header */
-        .header {
-            backdrop-filter: blur(20px);
-            border-bottom: 1px solid rgba(73, 102, 247, 0.1);
-            position: sticky;
-            top: 0;
-            z-index: 1000;
-            padding: 1rem 1rem;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            animation: slideDown 0.8s ease-out;
-        }
-
-        @keyframes slideDown {
-            from { transform: translateY(-100%); opacity: 0; }
-            to { transform: translateY(0); opacity: 1; }
-        }
-
-        .header-left {
-            display: flex;
-            align-items: center;
-            gap: 1rem;
-        }
-
-        .logo {
-            height: 40px;
-            border-radius: 12px;
-        }
-
-        .company-name {
-            font-size: 1.8rem;
-            font-weight: 800;
-            color: #4966f7;
-            text-shadow: none;
-        }
-
-        .header-right {
-            display: flex;
-            gap: 1rem;
-        }
-
-        .header-btn {
-            padding: 0.8rem 1rem;
-            border: none;
-            border-radius: 50px;
-            background: rgba(73, 102, 247, 0.1);
-            backdrop-filter: blur(10px);
-            color: #4966f7;
-            font-weight: 600;
-            font-size: 0.95rem;
-            cursor: pointer;
-            transition: all 0.3s ease;
-            border: 1px solid rgba(73, 102, 247, 0.2);
-        }
-
-        .header-btn:hover {
-            background: rgba(73, 102, 247, 0.2);
-            transform: translateY(-2px);
-        }
-
-        .header-btn:last-child {
-            background: #4966f7;
-            color: white;
-            border: none;
-        }
-
-        .header-btn:last-child:hover {
-            background: #3b4de8;
-            color: white;
-        }
-
-        /* Mobile buttons container */
-        .mobile-buttons {
-            display: none;
-            flex-direction: column;
-            gap: 1rem;
-            margin-top: 2rem;
-            width: 100%;
-        }
-
-        .mobile-btn {
-            padding: 1rem 2rem;
-            border: none;
-            border-radius: 50px;
-            font-weight: 600;
-            font-size: 1rem;
-            cursor: pointer;
-            transition: all 0.3s ease;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            gap: 0.5rem;
-            width: 100%;
-        }
-
-        .mobile-login-btn {
-            background: rgba(73, 102, 247, 0.1);
-            backdrop-filter: blur(10px);
-            color: #4966f7;
-            border: 1px solid rgba(73, 102, 247, 0.2);
-            box-shadow: 0 8px 30px rgba(73, 102, 247, 0.2);
-        }
-
-        .mobile-login-btn:hover {
-            background: rgba(73, 102, 247, 0.2);
-            transform: translateY(-3px);
-            box-shadow: 0 15px 40px rgba(73, 102, 247, 0.3);
-        }
-
-        .mobile-subscribe-btn {
-            background: #4966f7;
-            color: white;
-            border: none;
-            box-shadow: 0 8px 30px rgba(73, 102, 247, 0.3);
-        }
-
-        .mobile-subscribe-btn:hover {
-            background: #3b4de8;
-            transform: translateY(-3px);
-            box-shadow: 0 15px 40px rgba(73, 102, 247, 0.4);
-        }
-
-        /* Main Content */
-        .main-content {
-            padding: 1rem 2rem;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            min-height: 70vh;
-            gap: 3rem;
-        }
-
-        .left-col {
-            flex: 1;
-            max-width: 600px;
-            animation: slideInLeft 1s ease-out;
-        }
-
-        @keyframes slideInLeft {
-            from { transform: translateX(-50px); opacity: 0; }
-            to { transform: translateX(0); opacity: 1; }
-        }
-
-        .hero-title {
-            font-size: 3rem;
-            font-weight: 800;
-            color: #2d3748;
-            line-height: 1.2;
-            margin-bottom: 1.5rem;
-            text-shadow: none;
-        }
-
-        .hero-subtitle {
-            font-size: 1.2rem;
-            color: #4a5568;
-            line-height: 1.6;
-            margin-bottom: 2.5rem;
-            font-weight: 400;
-        }
-
-        .main-btn {
-            background: #4966f7;
-            color: white;
-            border: none;
-            padding: 1rem 2.5rem;
-            border-radius: 50px;
-            font-size: 1rem;
-            font-weight: 600;
-            cursor: pointer;
-            transition: all 0.3s ease;
-            display: inline-flex;
-            align-items: center;
-            gap: 0.5rem;
-            box-shadow: 0 8px 30px rgba(73, 102, 247, 0.3);
-        }
-
-        .main-btn:hover {
-            background: #3b4de8;
-            transform: translateY(-3px);
-            box-shadow: 0 15px 40px rgba(73, 102, 247, 0.4);
-        }
-
-        .arrow {
-            transition: transform 0.3s ease;
-        }
-
-        .main-btn:hover .arrow {
-            transform: translateX(5px);
-        }
-
-        .right-col {
-            flex: 1;
-            max-width: 600px;
-            display: flex;
-            justify-content: center;
-            animation: slideInRight 1s ease-out;
-        }
-
-        @keyframes slideInRight {
-            from { transform: translateX(50px); opacity: 0; }
-            to { transform: translateX(0); opacity: 1; }
-        }
-
-        .hero-image {
-            max-width: 85%;
-            width: 85%;
-            height: auto;
-            object-fit: cover;
-            border-radius: 20px;
-            box-shadow: 0 20px 60px rgba(73, 102, 247, 0.2);
-            transform: perspective(1000px) rotateY(-5deg);
-            transition: transform 0.3s ease;
-            border: 2px solid rgba(255, 255, 255, 0.8);
-        }
-
-        .hero-image:hover {
-            transform: perspective(1000px) rotateY(0deg) scale(1.02);
-            box-shadow: 0 25px 80px rgba(73, 102, 247, 0.3);
-        }
-
-        /* Projects Section */
-        .projects-section {
-            background: rgba(255, 255, 255, 0.6);
-            backdrop-filter: blur(20px);
-            margin: 1.5rem;
-            border-radius: 30px;
-            padding: 3rem 2rem;
-            border: 1px solid rgba(73, 102, 247, 0.1);
-        }
-
-        .projects-title {
-            font-size: 2.5rem;
-            font-weight: 800;
-            text-align: center;
-            color: #2d3748;
-            margin-bottom: 2.5rem;
-            text-shadow: none;
-        }
-
-        .project-cards-container {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-            gap: 2rem;
-            max-width: 1200px;
-            margin: 0 auto;
-        }
-
-        .project-card {
-            background: rgba(255, 255, 255, 0.9);
-            backdrop-filter: blur(20px);
-            border: 1px solid rgba(73, 102, 247, 0.1);
-            border-radius: 24px;
-            overflow: hidden;
-            transition: all 0.4s ease;
-            position: relative;
-            box-shadow: 0 10px 30px rgba(73, 102, 247, 0.1);
-            height: 300px;
-            cursor: pointer;
-        }
-
-        .project-card::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: -100%;
-            width: 100%;
-            height: 100%;
-            background: linear-gradient(90deg, transparent, rgba(73, 102, 247, 0.05), transparent);
-            transition: left 0.6s;
-            z-index: 1;
-        }
-
-        .project-card:hover::before {
-            left: 100%;
-        }
-
-        .project-card:hover {
-            transform: translateY(-12px);
-            box-shadow: 0 25px 80px rgba(73, 102, 247, 0.2);
-            background: rgba(255, 255, 255, 0.95);
-        }
-
-        .card-image {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            transition: all 0.4s ease;
-        }
-
-        .project-card:hover .card-image {
-            transform: scale(1.05);
-            filter: brightness(0.2) blur(2px);
-        }
-
-        /* Enhanced Card Overlay */
-        .card-overlay {
-            position: absolute;
-            top: 0;
-            left: 0;
-            right: 0;
-            bottom: 0;
-            background: linear-gradient(135deg, rgba(73, 102, 247, 0.95), rgba(59, 77, 232, 0.95));
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            align-items: center;
-            opacity: 0;
-            transition: all 0.4s ease;
-            z-index: 10;
-            padding: 2rem;
-            text-align: center;
-        }
-
-        .project-card:hover .card-overlay {
-            opacity: 1;
-        }
-
-        .overlay-title {
-            color: white;
-            font-size: 1.8rem;
-            font-weight: 700;
-            margin-bottom: 1rem;
-            transform: translateY(30px);
-            transition: all 0.4s ease 0.1s;
-            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
-        }
-
-        .project-card:hover .overlay-title {
-            transform: translateY(0);
-        }
-
-        .overlay-desc {
-            color: rgba(255, 255, 255, 0.95);
-            font-size: 1rem;
-            line-height: 1.6;
-            margin-bottom: 2rem;
-            transform: translateY(30px);
-            transition: all 0.4s ease 0.2s;
-            max-height: 100px;
-            overflow-y: auto;
-            padding-right: 5px;
-        }
-
-        .project-card:hover .overlay-desc {
-            transform: translateY(0);
-        }
-
-        /* Custom scrollbar for description */
-        .overlay-desc::-webkit-scrollbar {
-            width: 3px;
-        }
-
-        .overlay-desc::-webkit-scrollbar-track {
-            background: rgba(255, 255, 255, 0.1);
-            border-radius: 10px;
-        }
-
-        .overlay-desc::-webkit-scrollbar-thumb {
-            background: rgba(255, 255, 255, 0.3);
-            border-radius: 10px;
-        }
-
-        .overlay-desc::-webkit-scrollbar-thumb:hover {
-            background: rgba(255, 255, 255, 0.5);
-        }
-
-        .overlay-btn {
-            background: rgba(255, 255, 255, 0.2);
-            backdrop-filter: blur(10px);
-            color: white;
-            border: 2px solid rgba(255, 255, 255, 0.3);
-            padding: 1rem 2rem;
-            border-radius: 50px;
-            font-weight: 600;
-            cursor: pointer;
-            font-size: 1rem;
-            transition: all 0.3s ease;
-            transform: translateY(30px);
-            opacity: 0;
-            position: relative;
-            overflow: hidden;
-        }
-
-        .overlay-btn::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: -100%;
-            width: 100%;
-            height: 100%;
-            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
-            transition: left 0.5s;
-        }
-
-        .overlay-btn:hover::before {
-            left: 100%;
-        }
-
-        .project-card:hover .overlay-btn {
-            transform: translateY(0);
-            opacity: 1;
-            transition: all 0.4s ease 0.3s;
-        }
-
-        .overlay-btn:hover {
-            background: rgba(255, 255, 255, 0.3);
-            border-color: rgba(255, 255, 255, 0.5);
-            transform: translateY(-3px);
-            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.2);
-        }
-
-        .overlay-tags {
-            display: flex;
-            gap: 0.5rem;
-            margin-bottom: 1.5rem;
-            flex-wrap: wrap;
-            justify-content: center;
-            transform: translateY(30px);
-            transition: all 0.4s ease 0.15s;
-        }
-
-        .project-card:hover .overlay-tags {
-            transform: translateY(0);
-        }
-
-        .overlay-tag {
-            background: rgba(255, 255, 255, 0.2);
-            backdrop-filter: blur(10px);
-            color: white;
-            padding: 0.4rem 0.8rem;
-            border-radius: 15px;
-            font-size: 0.8rem;
-            font-weight: 500;
-            border: 1px solid rgba(255, 255, 255, 0.3);
-            transition: all 0.3s ease;
-        }
-
-        .overlay-tag:hover {
-            background: rgba(255, 255, 255, 0.3);
-            transform: scale(1.05);
-        }
-
-        /* Normal card content (hidden on hover) */
-        .card-content {
-            padding: 1.5rem;
-            position: relative;
-            z-index: 2;
-            transition: opacity 0.3s ease;
-        }
-
-        .project-card:hover .card-content {
-            opacity: 0;
-        }
-
-        .card-title {
-            font-size: 1.4rem;
-            font-weight: 700;
-            color: #2d3748;
-            margin-bottom: 0.8rem;
-            line-height: 1.3;
-        }
-
-        .project-desc {
-            color: #4a5568;
-            line-height: 1.7;
-            margin-bottom: 1.5rem;
-            font-size: 0.95rem;
-            height: 50px;
-            overflow: hidden;
-            display: -webkit-box;
-            -webkit-line-clamp: 2;
-            -webkit-box-orient: vertical;
-        }
-
-        .card-tags {
-            display: flex;
-            gap: 0.5rem;
-            margin-bottom: 1.5rem;
-            flex-wrap: wrap;
-        }
-
-        .tag {
-            background: rgba(73, 102, 247, 0.1);
-            color: #4966f7;
-            padding: 0.3rem 0.8rem;
-            border-radius: 15px;
-            font-size: 0.8rem;
-            font-weight: 500;
-        }
-
-        .try-btn {
-            background: linear-gradient(135deg, #4966f7, #3b4de8);
-            color: white;
-            border: none;
-            padding: 1rem 2rem;
-            border-radius: 50px;
-            font-weight: 600;
-            cursor: pointer;
-            width: 100%;
-            transition: all 0.3s ease;
-            font-size: 1rem;
-            position: relative;
-            overflow: hidden;
-        }
-
-        .try-btn::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: -100%;
-            width: 100%;
-            height: 100%;
-            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
-            transition: left 0.5s;
-        }
-
-        .try-btn:hover::before {
-            left: 100%;
-        }
-
-        .try-btn:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 15px 40px rgba(73, 102, 247, 0.4);
-        }
-
-        /* Features Section */
-        .features-section {
-            padding: 3rem 2rem;
-            text-align: center;
-        }
-
-        .features-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-            gap: 2rem;
-            max-width: 1200px;
-            margin: 3rem auto 0;
-        }
-
-        .feature-item {
-            background: rgba(255, 255, 255, 0.8);
-            backdrop-filter: blur(20px);
-            border: 1px solid rgba(73, 102, 247, 0.1);
-            border-radius: 24px;
-            padding: 2rem 1.5rem;
-            text-align: center;
-            transition: all 0.3s ease;
-            position: relative;
-            overflow: hidden;
-        }
-
-        .feature-item::before {
-            content: '';
-            position: absolute;
-            top: -50%;
-            left: -50%;
-            width: 200%;
-            height: 200%;
-            background: radial-gradient(circle, rgba(73, 102, 247, 0.05) 0%, transparent 70%);
-            transform: scale(0);
-            transition: transform 0.5s ease;
-        }
-
-        .feature-item:hover::before {
-            transform: scale(1);
-        }
-
-        .feature-item:hover {
-            transform: translateY(-8px);
-            background: rgba(255, 255, 255, 0.9);
-            box-shadow: 0 20px 60px rgba(73, 102, 247, 0.15);
-        }
-
-        .feature-icon {
-            width: 60px;
-            height: 60px;
-            background: linear-gradient(135deg, #4966f7, #3b4de8);
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            margin: 0 auto 1rem;
-            font-size: 1.5rem;
-            color: white;
-            position: relative;
-            z-index: 2;
-            box-shadow: 0 10px 30px rgba(73, 102, 247, 0.3);
-        }
-
-        .feature-title {
-            font-size: 1.4rem;
-            font-weight: 700;
-            color: #2d3748;
-            margin-bottom: 1rem;
-            position: relative;
-            z-index: 2;
-        }
-
-        .feature-desc {
-            color: #4a5568;
-            line-height: 1.7;
-            font-size: 1rem;
-            position: relative;
-            z-index: 2;
-        }
-
-        /* Responsive Design */
-        @media (max-width: 768px) {
-            .hero-title {
-                font-size: 2.5rem;
-            }
-
-            .main-content {
-                flex-direction: column;
-                padding: 2rem 1rem;
-                gap: 2rem;
-            }
-
-            .header {
-                padding: 1rem;
-                position: relative;
-            }
-
-            .header-right {
-                display: none;
-            }
-
-            .mobile-buttons {
-                display: flex;
-            }
-
-            .main-btn {
-                display: none;
-            }
-
-            .company-name {
-                font-size: 1.5rem;
-            }
-
-            .projects-title {
-                font-size: 2.2rem;
-            }
-
-            .project-cards-container {
-                grid-template-columns: 1fr;
-                gap: 2rem;
-            }
-
-            .projects-section {
-                margin: 1rem;
-                padding: 3rem 1.5rem;
-            }
-
-            .features-grid {
-                grid-template-columns: 1fr;
-            }
-
-            .features-section {
-                padding: 3rem 1rem;
-            }
-
-            .hero-subtitle {
-                font-size: 1.1rem;
-            }
-
-            .overlay-title {
-                font-size: 1.5rem;
-            }
-
-            .overlay-desc {
-                font-size: 0.9rem;
-                max-height: 80px;
-            }
-        }
-
-        @media (max-width: 480px) {
-            .hero-title {
-                font-size: 2rem;
-            }
-
-            .projects-title {
-                font-size: 1.8rem;
-            }
-
-            .project-cards-container {
-                grid-template-columns: 1fr;
-                gap: 1.5rem;
-            }
-
-            .card-content {
-                padding: 1.5rem;
-            }
-
-            .card-title {
-                font-size: 1.4rem;
-            }
-
-            .overlay-title {
-                font-size: 1.3rem;
-            }
-
-            .overlay-desc {
-                font-size: 0.85rem;
-                max-height: 70px;
-            }
-        }
-
-        /* Animation delays */
-        .fade-delay-1 { animation-delay: 0.2s; }
-        .fade-delay-2 { animation-delay: 0.4s; }
-        .fade-delay-3 { animation-delay: 0.6s; }
-    </style>
+    <title>Cokitana - Transform Your Business</title>
+    <link rel="icon" type="image/png" href="{{ asset('logo.webp') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ asset('css/home.css') }}">
 </head>
 <body>
-    <!-- Floating shapes -->
-    <div class="floating-shape"></div>
-    <div class="floating-shape"></div>
-    <div class="floating-shape"></div>
+    <!-- Network Status Indicator -->
+    <div id="network-status" class="network-status"></div>
 
     <!-- Header -->
     <header class="header">
-        <div class="header-left">
-            <img src="{{ asset('logo.webp') }}" alt="cokitana logo" class="logo">
-            <span class="company-name">Cokitana</span>
-        </div>
-        <div class="header-right">
-            <button class="header-btn" onclick="window.location.href='/tenant/login'">Login</button>
-            <button class="header-btn" onclick="window.location.href='/register/tenant'">Subscribe now</button>
+        <div class="header-content">
+            <div class="logo-section">
+                <img src="{{ asset('logo.webp') }}" alt="Cokitana Logo" class="logo-image">
+                <span class="company-name">Cokitana</span>
+            </div>
+            <nav>
+                <ul class="nav-menu">
+                    <li><a href="#home">Accueil</a></li>
+                    <li><a href="#projects">Projets</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </nav>
+            <div class="header-buttons">
+                <button class="btn-login" onclick="window.location.href='/tenant/login'">Login</button>
+                <button class="btn-subscribe" onclick="window.location.href='/register/tenant'">Subscribe</button>
+            </div>
+            <button class="menu-toggle" aria-label="Toggle navigation">
+                <span class="menu-icon">☰</span>
+                <span class="close-icon">✕</span>
+            </button>
+            <div class="mobile-menu">
+                <nav>
+                    <ul class="mobile-nav">
+                        <li><a href="#home">Accueil</a></li>
+                        <li><a href="#projects">Projets</a></li>
+                        <li><a href="#contact">Contact</a></li>
+                    </ul>
+                </nav>
+                <div class="mobile-buttons">
+                    <button class="btn-login" onclick="window.location.href='/tenant/login'">Login</button>
+                    <button class="btn-subscribe" onclick="window.location.href='/register/tenant'">Subscribe</button>
+                </div>
+            </div>
         </div>
     </header>
 
-    <!-- Main Content -->
-    <main class="main-content">
-        <div class="left-col">
-            <h1 class="hero-title fade-delay-1">We offer modern solutions for growing your business</h1>
-            <p class="hero-subtitle fade-delay-2">
-                We are a team of talented developers and designers who offer IT services to boost your business with cutting-edge technology and innovative solutions.
-            </p>
-            <button class="main-btn fade-delay-3" onclick="window.location.href='/register/tenant'">
-                Get Started Today
-                <span class="arrow">→</span>
-            </button>
-            <div class="mobile-buttons">
-                <button class="mobile-btn mobile-subscribe-btn"  onclick="window.location.href='/register/tenant'">
-                    Get Started Today
-                    <span class="arrow">→</span>
-                </button>
-                <button class="mobile-btn mobile-login-btn"  onclick="window.location.href='/tenant/login'">
-                    Login
-                </button>
+    <!-- Hero Section -->
+    <section class="hero-section" id="home">
+        <div class="animated-mesh"></div>
+        <div class="orb orb-1"></div>
+        <div class="orb orb-2"></div>
+        <div class="orb orb-3"></div>
+        <div class="wave-background"></div>
+        <div class="hero-content">
+            <div class="hero-text">
+                <h1 class="hero-title">Transformez Votre Entreprise Avec <span class="highlight">Des Solutions Modernes</span></h1>
+                <p class="hero-subtitle">Élevez votre présence digitale avec une technologie de pointe et un design innovant qui évolue avec vos ambitions.</p>
+                <div class="hero-buttons">
+                    <button class="btn-primary" onclick="window.location.href='/register/tenant'">Start Free Trial</button>
+                    <button class="btn-secondary" onclick="document.getElementById('projects').scrollIntoView({behavior: 'smooth'})">View Projects</button>
+                </div>
+            </div>
+            <div class="hero-visual">
+                <div class="hero-image">
+                    <img src="https://cokitana.com/assets/img/portfolio/website%203.png" alt="Dashboard ERP">
+                </div>
+                <div class="hero-image">
+                    <img src="https://toutpourleresto.fr/wp-content/uploads/2023/05/demo-site-internet-professionnel.png" alt="Restaurant POS">
+                </div>
+                <div class="hero-image">
+                    <img src="https://www.divalto.com/app/uploads/2023/08/integration-mockup-stock-divalto-infinity-1600x900.webp" alt="Analytics E-commerce">
+                </div>
             </div>
         </div>
-        <div class="right-col">
-            <img src="{{ asset('ezgif.com-gif-maker-10.gif') }}"  alt="Modern Business Solutions" class="hero-image">
-        </div>
-    </main>
+    </section>
 
     <!-- Projects Section -->
-    <section class="projects-section">
-        <h2 class="projects-title">Our Projects</h2>
-        <div class="project-cards-container">
-            
-            @foreach($projets as $projet)
-            <!-- Project Card -->
-            <div class="project-card">
-                <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=500&h=300&fit=crop&crop=center&auto=format&q=80" alt="E-commerce Platform" class="card-image">
-
-                <!-- Normal card content -->
-                <div class="card-content">
-                    <div class="card-tags">
-                        <span class="tag">E-commerce</span>
-                        <span class="tag">React</span>
-                        <span class="tag">Modern</span>
+    <section class="projects-section fade-in" id="projects">
+        <div class="section-container">
+            <div class="section-header">
+                <h2 class="section-title">Featured Projects</h2>
+                <p class="section-subtitle">Transform your vision into reality with our cutting-edge solutions</p>
+            </div>
+            <div class="projects-grid">
+                @foreach($projets as $index => $projet)
+                <div class="project-card">
+                    <div class="project-image">
+                        @if($index == 0)
+                            <img src="https://www.divalto.com/app/uploads/2023/08/integration-mockup-stock-divalto-infinity-1600x900.webp" alt="{{ $projet->nom_projet }}" class="card-image">
+                        @elseif($index == 1)
+                            <img src="https://cokitana.com/assets/img/portfolio/website%203.png" alt="{{ $projet->nom_projet }}" class="card-image">
+                        @else
+                            <img src="https://toutpourleresto.fr/wp-content/uploads/2023/05/demo-site-internet-professionnel.png" alt="{{ $projet->nom_projet }}" class="card-image">
+                        @endif
                     </div>
-                    <h3 class="card-title">{{ $projet->nom_projet }}</h3>
-                    <p class="project-desc">
-                        {{ $projet->description ?? 'Discover this amazing project and see how it can transform your business operations with cutting-edge technology and innovative features.' }}
-                    </p>
-                    <button class="try-btn" onclick="window.location.href='{{ route('tenant.register', ['projet_id' => $projet->id]) }}'">
-                        Try for Free
-                    </button>
-                </div>
-
-                <!-- Hover overlay -->
-                <div class="card-overlay">
-                    <div class="overlay-tags">
-                        <span class="overlay-tag">E-commerce</span>
-                        <span class="overlay-tag">React</span>
-                        <span class="overlay-tag">Modern</span>
+                    <div class="project-content">
+                        <div class="project-tags">
+                            @if($index == 0)
+                                <span class="tag tag-saas">SaaS</span>
+                                <span class="tag tag-ai">AI-Powered</span>
+                            @elseif($index == 1)
+                                <span class="tag tag-mobile">Mobile</span>
+                                <span class="tag tag-ecommerce">Commerce</span>
+                            @else
+                                <span class="tag tag-ecommerce">E-commerce</span>
+                                <span class="tag tag-headless">Headless</span>
+                            @endif
+                        </div>
+                        <h3 class="project-title">{{ $projet->nom_projet }}</h3>
+                        <p class="project-description">{{ $projet->description ?? 'Discover this innovative solution designed to scale your business.' }}</p>
+                        <button class="project-button" onclick="window.location.href='{{ route('tenant.register', ['projet_id' => $projet->id]) }}'">Try for Free</button>
                     </div>
-                    <h3 class="overlay-title">{{ $projet->nom_projet }}</h3>
-                    <p class="overlay-desc">
-                        {{ $projet->description ?? 'Discover this amazing project and see how it can transform your business operations with cutting-edge technology and innovative features. Built with cutting-edge technologies to provide seamless shopping experiences, inventory management, and analytics tools.' }}
-                    </p>
-                    <button class="overlay-btn" onclick="window.location.href='{{ route('tenant.register', ['projet_id' => $projet->id]) }}'">
-                        Try for Free
-                    </button>
                 </div>
-            </div>
-            @endforeach
-
-        </div>
-    </section>
-
-    <!-- Features Section -->
-    <section class="features-section">
-        <h2 class="projects-title">Why Choose Us</h2>
-        <div class="features-grid">
-            <div class="feature-item">
-                <div class="feature-icon">🚀</div>
-                <h3 class="feature-title">Fast & Reliable</h3>
-                <p class="feature-desc">Lightning-fast solutions that scale with your business needs and deliver exceptional performance</p>
-            </div>
-            <div class="feature-item">
-                <div class="feature-icon">🎨</div>
-                <h3 class="feature-title">Modern Design</h3>
-                <p class="feature-desc">Beautiful, intuitive interfaces that your users will love and find easy to navigate</p>
-            </div>
-            <div class="feature-item">
-                <div class="feature-icon">🔒</div>
-                <h3 class="feature-title">Secure & Safe</h3>
-                <p class="feature-desc">Enterprise-grade security to protect your valuable data with the latest encryption standards</p>
-            </div>
-            <div class="feature-item">
-                <div class="feature-icon">💬</div>
-                <h3 class="feature-title">24/7 Support</h3>
-                <p class="feature-desc">Round-the-clock assistance whenever you need help from our dedicated support team</p>
+                @endforeach
             </div>
         </div>
     </section>
 
-    <script>
-        // Add scroll effect to header
-        window.addEventListener('scroll', function() {
-            const header = document.querySelector('.header');
-            if (window.scrollY > 50) {
-                header.style.background = 'rgba(255, 255, 255, 0.95)';
-            } else {
-                header.style.background = 'transparent';
-            }
-        });
-    </script>
+    <!-- CTA Section -->
+    <section class="cta-section">
+        <div class="cta-container">
+            <div class="cta-content">
+                <div class="cta-badge">🚀 Rejoignez l'Innovation</div>
+                <h2 class="cta-title">Prêt à <span class="gradient-text">Transformer</span> Votre Entreprise ?</h2>
+                <p class="cta-subtitle">Rejoignez des milliers d'entreprises qui utilisent nos solutions pour croître plus vite.</p>
+                <div class="cta-buttons">
+                    <button class="btn-primary" onclick="window.location.href='/register/tenant'">Commencer Maintenant</button>
+                    <a href="#contact" class="btn-outline">Nous Contacter</a>
+                </div>
+                <div class="cta-features">
+                    <div class="cta-feature">Sans engagement</div>
+                    <div class="cta-feature">Période d'essai gratuite</div>
+                    <div class="cta-feature">Configuration instantanée</div>
+                    <div class="cta-feature">Support 24/7</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="contact-section">
+        <div class="contact-container">
+            <div class="contact-info">
+                <h3>Informations de Contact</h3>
+                <div class="info-item">
+                    <div class="info-icon">📍</div>
+                    <div class="info-content">
+                        <h4>Adresse</h4>
+                        <p>Route Mahdia, Sakiet Eddaier 3011<br>Sfax, Tunisie</p>
+                    </div>
+                </div>
+                <div class="info-item">
+                    <div class="info-icon">📞</div>
+                    <div class="info-content">
+                        <h4>Téléphone</h4>
+                        <p>+216 12 345 678</p>
+                    </div>
+                </div>
+                <div class="info-item">
+                    <div class="info-icon">✉️</div>
+                    <div class="info-content">
+                        <h4>Email</h4>
+                        <p><a href="mailto:contact@cokitana.com">contact@cokitana.com</a></p>
+                    </div>
+                </div>
+                <div class="info-item">
+                    <div class="info-icon">🕒</div>
+                    <div class="info-content">
+                        <h4>Horaires</h4>
+                        <p>Lun - Ven : 8h30 - 17h30</p>
+                    </div>
+                </div>
+            </div>
+            <div class="contact-form-container">
+                <h3>Envoyez-nous un message</h3>
+                <div class="success-message" id="success-message">✅ Votre message a été envoyé avec succès!</div>
+                <div class="error-message" id="error-message">❌ Une erreur s'est produite lors de l'envoi du message.</div>
+                <form id="contact-form">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="from_name">Nom complet *</label>
+                            <input type="text" id="from_name" name="from_name" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="reply_to">Email *</label>
+                            <input type="email" id="reply_to" name="reply_to" required>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="phone">Téléphone</label>
+                            <input type="tel" id="phone" name="phone">
+                        </div>
+                        <div class="form-group">
+                            <label for="subject">Sujet *</label>
+                            <select id="subject" name="subject" required>
+                                <option value="">Sélectionnez un sujet</option>
+                                <option value="ERP System">ERP System</option>
+                                <option value="Restaurant POS">Restaurant POS</option>
+                                <option value="E-commerce Platform">E-commerce Platform</option>
+                                <option value="Autre">Autre</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="message">Message *</label>
+                        <textarea id="message" name="message" placeholder="Décrivez votre projet..." required></textarea>
+                    </div>
+                    <button type="submit" class="submit-button" id="submit-btn">
+                        <span id="btn-text">Envoyer le Message</span>
+                    </button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-brand">
+                <div class="footer-logo">
+                    <div class="footer-logo-icon">C</div>
+                    <div class="footer-logo-text">Cokitana</div>
+                </div>
+                <p class="footer-description">Nous aidons les entreprises à innover, croître et réussir.</p>
+                <div class="social-links">
+                    <a href="#" class="social-link">📱</a>
+                    <a href="#" class="social-link">📧</a>
+                    <a href="#" class="social-link">💼</a>
+                    <a href="#" class="social-link">📷</a>
+                </div>
+            </div>
+            <div class="footer-section">
+                <h4>Navigation</h4>
+                <ul class="footer-links">
+                    <li><a href="#home">Accueil</a></li>
+                    <li><a href="#projects">Projets</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>Solutions</h4>
+                <ul class="footer-links">
+                    <li><a href="#">Système ERP</a></li>
+                    <li><a href="#">POS Restaurant</a></li>
+                    <li><a href="#">Plateforme E-commerce</a></li>
+                    <li><a href="#">Solutions Sur Mesure</a></li>
+                    <li><a href="#">Conseil IT</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>Contact & Localisation</h4>
+                <div style="color: #94a3b8; font-size: 0.9rem; line-height: 1.6; margin-bottom: 1.5rem;">
+                    <p><strong style="color: white;">📍 Adresse:</strong><br>Route mahdia, Sakiet Eddaier 3011<br>Sfax, Tunisie</p>
+                    <p><strong style="color: white;">📧 Email:</strong> <a href="mailto:contact@cokitana.com" style="color: #60a5fa;">contact@cokitana.com</a></p>
+                    <p><strong style="color: white;">📞 Téléphone:</strong> +216 12 345 678</p>
+                </div>
+                <div class="footer-map">
+                    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3283.2106814842777!2d10.760120976204928!3d34.74071047292051!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x13002cdc5a4b5c6b%3A0x3b5f4e5d1a4e9f7!2sSfax%2C%20Tunisia!5e0!3m2!1sen!2sus!4v1647123456789!5m2!1sen!2sus" allowfullscreen loading="lazy" title="Localisation à Sfax"></iframe>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p class="footer-copyright">&copy; 2025 <a href="#">Cokitana</a>. Tous droits réservés.</p>
+            <div class="footer-legal">
+                <a href="#">Politique de confidentialité</a>
+                <a href="#">Conditions d'utilisation</a>
+                <a href="#">Mentions légales</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- EmailJS Script -->
+    <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+    <script src="{{ asset('js/home.js') }}"></script>
 </body>
 </html>

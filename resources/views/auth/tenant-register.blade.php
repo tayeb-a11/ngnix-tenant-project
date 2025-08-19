@@ -4,24 +4,23 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Créer votre Espace Professionnel - Cokitana</title>
-    <link rel="stylesheet" href="{{ asset('css/tenant-register.css') }}">
+    <link href="https://fonts.googleapis.com/css?family=Montserrat:400,600,700&display=swap" rel="stylesheet">
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <link rel="icon" type="image/png" href="{{ asset('logo.webp') }}">
+    <link rel="stylesheet" href="{{ asset('css/register.css') }}">
 </head>
 <body>
-    <div class="main-container">
-        <!-- Section Formulaire - 50% Gauche -->
-        <div class="form-section">
-            <div class="brand-header">
-                <div class="logo-container">
-                    <img src="{{ asset('logo.webp') }}" alt="Cokitana" class="logo">
-                    <div class="brand-name">Cokitana</div>
+    <!-- Page Container -->
+    <div class="page-container">
+        <!-- Formulaire -->
+        <div class="form-container">
+            <div class="main-container">
+                <!-- Section Brand (Logo + Nom) -->
+                <div class="brand-section">
+                    <img src="{{ asset('logo.webp') }}" alt="cokitana logo" class="logo">
+                    <span class="company-name">Cokitana</span>
                 </div>
-            </div>
-
-            <div class="form-container">
-                <h1 class="main-title">Créez votre Espace</h1>
-                <p class="subtitle">Configurez votre environnement professionnel en quelques étapes</p>
+                <h1>Créez votre Espace</h1>
 
                 <!-- Barre de progression -->
                 <div class="progress-bar">
@@ -57,50 +56,43 @@
 
                 <form method="POST" action="{{ route('tenant.register.submit') }}" id="registrationForm">
                     @csrf
-                    <!-- Informations entreprise -->
+                    
                     <div class="form-group">
                         <label for="company_name" class="required">Nom de votre entreprise</label>
                         <div class="input-wrapper">
-                            <input type="text" id="company_name" name="company_name" class="form-control company-name" 
-                                   placeholder="Ex: Ma Super Entreprise" value="{{ old('company_name') }}" required>
+                            <input type="text" id="company_name" name="company_name" class="form-control" 
+                                   placeholder="Ma Super Entreprise" value="{{ old('company_name') }}" required>
                             <div class="input-icon">🏢</div>
                         </div>
                         <div class="validation-message" id="companyValidation"></div>
                     </div>
 
                     <div class="form-group">
-    <label for="projet_id" class="required">Choisissez votre projet</label>
-    <div class="input-wrapper">
-        <select id="projet_id" name="projet_id" class="form-control @if(isset($projet_id) && $projet_id) disabled-field @endif" 
-                @if(isset($projet_id) && $projet_id) disabled @endif required>
-            <option value="">Sélectionnez un projet</option>
-            @foreach($projets as $projet)
-                <option value="{{ $projet->id }}"
-                    @if(old('projet_id', $projet_id ?? null) == $projet->id) selected @endif>
-                    {{ $projet->nom_projet }}
-                </option>
-            @endforeach
-        </select>
-        <div class="input-icon">📋</div>
-        
-        {{-- Champ caché pour envoyer la valeur si le select est désactivé --}}
-        @if(isset($projet_id) && $projet_id)
-            <input type="hidden" name="projet_id" value="{{ $projet_id }}">
-        @endif
-    </div>
-    
-    @if(isset($projet_id) && $projet_id)
-        <div class="form-help selected-project-help">
-            ✓ Projet présélectionné - Le code source sera automatiquement cloné dans votre espace
-        </div>
-    @else
-        <div class="form-help">Le code source sera automatiquement cloné dans votre espace</div>
-    @endif
-</div>
-                 <!-- <div class="form-section-divider">
-                        <span>Informations Administrateur</span>
+                        <label for="projet_id" class="required">Choisissez votre projet</label>
+                        <div class="input-wrapper">
+                            <select id="projet_id" name="projet_id" class="form-control" required>
+                                <option value="">Sélectionnez un projet</option>
+                                @foreach($projets as $projet)
+                                    <option value="{{ $projet->id }}"
+                                        @if(old('projet_id', $projet_id ?? null) == $projet->id) selected @endif>
+                                        {{ $projet->nom_projet }}
+                                    </option>
+                                @endforeach
+                            </select>
+                            <div class="input-icon">📁</div>
+                            
+                            @if(isset($projet_id) && $projet_id)
+                                <input type="hidden" name="projet_id" value="{{ $projet_id }}">
+                            @endif
+                        </div>
+                        
+                        @if(isset($projet_id) && $projet_id)
+                            <div class="form-help selected-project-help">
+                                Projet présélectionné - Code source cloné automatiquement
+                            </div>
+                        @endif
                     </div>
-    -->
+
                     <div class="form-group">
                         <label for="admin_name" class="required">Votre nom complet</label>
                         <div class="input-wrapper">
@@ -126,7 +118,7 @@
                                    placeholder="••••••••" required>
                             <div class="input-icon">🔒</div>
                         </div>
-                        <div class="form-help">Minimum 8 caractères, incluant majuscules, minuscules et chiffres</div>
+                        <div class="form-help">Min 8 caractères, majuscules, minuscules et chiffres</div>
                     </div>
 
                     <div class="form-group">
@@ -139,30 +131,44 @@
                         <div class="validation-message" id="passwordValidation"></div>
                     </div>
 
-                    <button type="submit" class="submit-btn" id="submitBtn">
+                    <button type="submit" id="submitBtn">
                         <div class="btn-content">
                             <span id="btnText">🚀 Créer mon Espace</span>
                             <div class="spinner" id="btnSpinner" style="display: none;"></div>
                         </div>
                     </button>
-                </form>
 
-                <!-- Lien vers la page de connexion -->
-                <div class="login-link">
-                    <p>Vous avez déjà un espace ? <a href="{{ route('tenant.login') }}">Se connecter</a></p>
-                </div>
+                    <!-- Bouton de connexion -->
+                    <div class="login-actions">
+                        <a href="{{ route('tenant.login') }}" class="login-btn">
+                            <div class="btn-content">
+                                <span>🔐 Se connecter</span>
+                            </div>
+                        </a>
+                    </div>
+                </form>
             </div>
         </div>
 
-        <!-- Section Visuelle - 50% Droite -->
+        <!-- Section visuelle -->
         <div class="visual-section">
             <div class="visual-bg"></div>
-            <div class="floating-particles" id="particles"></div>
+            <div class="floating-particles">
+                <div class="particle" style="left: 10%; animation-delay: 0s;"></div>
+                <div class="particle" style="left: 20%; animation-delay: 2s;"></div>
+                <div class="particle" style="left: 30%; animation-delay: 4s;"></div>
+                <div class="particle" style="left: 40%; animation-delay: 6s;"></div>
+                <div class="particle" style="left: 50%; animation-delay: 8s;"></div>
+                <div class="particle" style="left: 60%; animation-delay: 10s;"></div>
+                <div class="particle" style="left: 70%; animation-delay: 12s;"></div>
+                <div class="particle" style="left: 80%; animation-delay: 14s;"></div>
+            </div>
+
             <div class="visual-content">
                 <div class="visual-icon">🏢</div>
                 <h2 class="visual-title">Votre Espace Professionnel</h2>
                 <p class="visual-subtitle">Tout ce dont vous avez besoin pour réussir</p>
-                
+
                 <div class="features-list">
                     <div class="feature-item">
                         <div class="feature-icon">⚡</div>
@@ -185,6 +191,6 @@
         </div>
     </div>
 
-    <script src="{{ asset('js/tenant-register.js') }}"></script>
+    <script src="{{ asset('js/register.js') }}"></script>
 </body>
 </html>

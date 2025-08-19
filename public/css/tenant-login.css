@@ -1,0 +1,745 @@
+
+
+:root {
+    --main-blue: #5273f8;
+    --main-purple: #764ba2;
+    --primary-gradient: linear-gradient(135deg, #667eea 0%, #5273f8 100%);
+    --shadow-light: 0 4px 16px rgba(82, 115, 248, 0.12);
+    --shadow-hover: 0 8px 32px rgba(82, 115, 248, 0.18);
+    --input-focus: 0 0 20px rgba(82, 115, 248, 0.3);
+    --accent-color: #2b7af1;
+    --text-primary: #2d3748;
+    --text-secondary: #718096;
+    --border-color: #d0d7f0;
+    --error-color: #f56565;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* === CORRIGÃ‰ : Scroll autorisÃ© sur mobile === */
+html, body {
+    min-height: 100vh; /* âœ… min-height au lieu de height */
+    overflow-x: hidden; /* âœ… autorise le scroll vertical */
+    /* âŒ suppression de overflow: hidden */
+}
+
+body {
+    font-family: 'Montserrat', Arial, sans-serif;
+    color: #23272f;
+    background: #ffffff;
+    line-height: 1.6;
+    position: relative;
+}
+
+/* === Ã‰lÃ©ments flottants dÃ©coratifs : position absolute pour Ã©viter les bugs de scroll === */
+body::after {
+    content: '';
+    position: absolute;
+    top: 20%;
+    left: 10%;
+    width: 60px;
+    height: 60px;
+    background: var(--primary-gradient);
+    border-radius: 50%;
+    opacity: 0.1;
+    animation: float 6s ease-in-out infinite;
+    z-index: -1;
+    pointer-events: none;
+}
+
+/* === Container principal : fixe â†’ relatif, scrollable === */
+.page-container {
+    display: flex;
+    min-height: 100dvh; /* âœ… 100dvh pour Ã©viter bugs barre d'adresse mobile */
+    width: 100vw;
+    position: relative; /* âœ… pas de fixed */
+    overflow: hidden; /* âœ… seulement pour le conteneur interne */
+}
+
+/* === Section formulaire === */
+.form-container {
+    flex: 0 0 50%;
+    width: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem;
+    background: linear-gradient(135deg, #f8f9ff 0%, #ffffff 100%);
+    position: relative;
+}
+
+.form-container::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 0;
+    height: 100%;
+    background: linear-gradient(180deg, transparent 0%, rgba(82, 115, 248, 0.1) 50%, transparent 100%);
+}
+
+/* === Logo et nom === */
+.brand-section {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+    margin-bottom: 1.5rem;
+    animation: fadeInUp 0.8s ease-out;
+}
+
+.logo {
+    width: 50px;
+    height: 50px;
+    border-radius: 15px;
+    object-fit: contain;
+}
+
+.company-name {
+    font-size: 2rem;
+    font-weight: 900;
+    color: #1a202c;
+    letter-spacing: 1px;
+}
+
+/* === Conteneur du formulaire === */
+.main-container {
+    background: transparent;
+    padding: 0;
+    width: 70%;
+    max-width: 420px;
+    margin: 0 auto;
+    position: relative;
+    animation: fadeInUp 0.8s ease-out;
+    border: none;
+    outline: none;
+    box-shadow: none;
+    height: auto;
+}
+
+.main-container h1 {
+    font-size: 1.5rem;
+    font-weight: 800;
+    color: #1a202c;
+    text-align: center;
+    margin-bottom: 0.5rem;
+    background: linear-gradient(135deg, #1677ff 0%, var(--main-blue) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.subtitle {
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+    text-align: center;
+    margin-bottom: 1.2rem;
+    font-weight: 400;
+}
+
+/* === Progress Bar === */
+.progress-bar {
+    height: 6px;
+    background: #e6eaff;
+    border-radius: 3px;
+    margin-bottom: 1.2rem;
+    overflow: hidden;
+    box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+.progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #1677ff, #2f54eb);
+    transition: width 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+    border-radius: 3px;
+    box-shadow: 0 0 8px rgba(82, 115, 248, 0.3);
+}
+
+/* === Form Styles === */
+form {
+    width: 100%;
+}
+
+.form-group {
+    margin-bottom: 1.2rem;
+    position: relative;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 0.5rem;
+    color: var(--text-primary);
+    font-weight: 600;
+    font-size: 0.9rem;
+}
+
+.required::after {
+    content: '*';
+    color: var(--error-color);
+    margin-left: 3px;
+}
+
+.input-wrapper {
+    position: relative;
+}
+
+.form-control {
+    width: 100%;
+    padding: 0.75rem 3rem 0.75rem 1rem;
+    border: 1px solid #1677ff;
+    border-radius: 12px;
+    font-size: 1rem;
+    font-family: 'Montserrat', sans-serif;
+    transition: all 0.3s ease;
+    background: white;
+    color: #000000;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+}
+
+.form-control:focus {
+    outline: none;
+    border-color: #5273f8;
+    box-shadow: 0 0 0 3px rgba(82, 115, 248, 0.3);
+    transform: translateY(-1px);
+}
+
+.form-control:hover {
+    border-color: #5273f8;
+    box-shadow: 0 4px 12px rgba(82, 115, 248, 0.15);
+}
+
+.form-control::placeholder {
+    color: #9fa8da;
+    font-weight: 400;
+    opacity: 0.8;
+}
+
+.input-icon {
+    position: absolute;
+    right: 1rem;
+    top: 50%;
+    transform: translateY(-50%);
+    pointer-events: none;
+    color: var(--text-secondary);
+}
+
+#togglePassword {
+    cursor: pointer;
+    position: absolute;
+    right: 1rem;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 36px;
+    height: 36px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: none;
+    background: transparent;
+    padding: 0;
+    margin: 0;
+}
+
+#togglePassword svg {
+    width: 18px;
+    height: 18px;
+    stroke: #2f54eb;
+    fill: none;
+    stroke-width: 2;
+    color: #989bb7;
+}
+
+/* === Erreurs === */
+.has-error .form-control {
+    border-color: var(--error-color);
+}
+
+.field-error {
+    color: var(--error-color);
+    font-size: 0.75rem;
+    margin-top: 0.3rem;
+    font-weight: 500;
+}
+
+/* === Remember Me === */
+.remember-me {
+    display: flex;
+    align-items: center;
+    margin-bottom: 1.5rem;
+    cursor: pointer;
+    user-select: none;
+}
+
+.remember-me input[type="checkbox"] {
+    position: absolute;
+    opacity: 0;
+    height: 0;
+    width: 0;
+}
+
+.checkmark {
+    height: 18px;
+    width: 18px;
+    background: rgba(255, 255, 255, 0.8);
+    border: 2px solid #e2e8f0;
+    border-radius: 5px;
+    margin-right: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s ease;
+    backdrop-filter: blur(10px);
+}
+
+.remember-me:hover .checkmark {
+    border-color: #5273f8;
+    background: rgba(82, 115, 248, 0.05);
+}
+
+.remember-me input:checked ~ .checkmark {
+    background: linear-gradient(135deg, #5273f8, #4a67e0);
+    border-color: #5273f8;
+    transform: scale(1.05);
+}
+
+.checkmark:after {
+    content: "";
+    position: absolute;
+    display: none;
+    left: 5px;
+    top: 1px;
+    width: 5px;
+    height: 9px;
+    border: solid white;
+    border-width: 0 2px 2px 0;
+    transform: rotate(45deg);
+}
+
+.remember-me input:checked ~ .checkmark:after {
+    display: block;
+}
+
+.remember-me-label {
+    color: #4a5568;
+    font-weight: 500;
+    font-size: 0.9rem;
+    transition: color 0.3s ease;
+}
+
+.remember-me:hover .remember-me-label {
+    color: #5273f8;
+}
+
+/* === Bouton "Se connecter" === */
+button[type="submit"] {
+    width: 100%;
+    background: linear-gradient(135deg, #5273f8 0%, #4a67e0 100%);
+    color: #fff;
+    border: none;
+    border-radius: 16px;
+    padding: 0.875rem 2rem;
+    font-size: 1.1rem;
+    font-weight: 700;
+    font-family: 'Montserrat', sans-serif;
+    cursor: pointer;
+    box-shadow: 0 8px 24px rgba(82, 115, 248, 0.4);
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    letter-spacing: 0.5px;
+    margin-bottom: 1.5rem;
+    position: relative;
+    overflow: hidden;
+}
+
+button[type="submit"]::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+    transition: left 0.6s ease;
+}
+
+button[type="submit"]:hover::before {
+    left: 100%;
+}
+
+button[type="submit"]:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 32px rgba(82, 115, 248, 0.5);
+    background: linear-gradient(135deg, #4a67e0, #3e58c8);
+}
+
+button[type="submit"]:active {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(82, 115, 248, 0.4);
+}
+
+/* === Spinner CSS === */
+.spinner {
+    display: inline-block;
+    width: 18px;
+    height: 18px;
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    border-radius: 50%;
+    border-top-color: #ffffff;
+    animation: spin 1s ease-in-out infinite;
+    margin-right: 8px;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+/* === Liens === */
+
+
+/* === Liens === */
+/* === Liens - Style pour "CrÃ©er un compte" sans cadre, uniquement soulignÃ© === */
+.main-container > div {
+    text-align: center;
+    padding-top: 0;
+    border-top: 0;
+}
+
+.main-container > div a {
+    color: var(--main-blue);
+    text-decoration: none; /* EnlÃ¨ve tout soulignÃ© par dÃ©faut */
+    font-weight: 600;
+    font-size: 0.9rem;
+    transition: all 0.3s ease;
+    position: relative;
+    padding: 0.5rem 0; /* Espace vertical visuel sans cadre */
+    background: none; /* S'assure qu'il n'y a pas de fond */
+    border: none; /* Pas de bordure */
+    outline: none; /* DÃ©sactive le contour par dÃ©faut */
+}
+
+/* Suppression du contour au focus (remplacÃ© par le soulignÃ© si voulu) */
+.main-container > div a:focus {
+    outline: none; /* Supprime le contour du navigateur */
+    /* Optionnel : remplacer par un lÃ©ger effet sans cadre */
+    /* box-shadow: 0 0 0 2px rgba(82, 115, 248, 0.3); */
+}
+
+/* Effet de soulignÃ© animÃ© (dÃ©jÃ  prÃ©sent, mais on le garde propre) */
+.main-container > div a::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    width: 0;
+    height: 2px;
+    background: var(--primary-gradient);
+    transition: all 0.3s ease;
+    transform: translateX(-50%);
+}
+
+.main-container > div a:hover::after {
+    width: 100%; /* Le soulignÃ© s'Ã©tend Ã  100% */
+}
+
+.main-container > div a:hover {
+    color: #3e58c8;
+    background: none; /* S'assure que le fond reste transparent */
+}
+/* === Alertes d'erreur === */
+.alert {
+    padding: 0.8rem;
+    border-radius: 12px;
+    margin-bottom: 1rem;
+    font-size: 0.8rem;
+    font-weight: 500;
+}
+
+.alert-danger ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.alert-danger li {
+    margin-bottom: 0.2rem;
+    font-size: 0.8rem;
+}
+
+.alert-danger li::before {
+    content: 'âš ï¸';
+    margin-right: 0.3rem;
+}
+
+.error-item {
+    margin-bottom: 0.3rem;
+}
+
+.error-item:last-child {
+    margin-bottom: 0;
+}
+
+/* === Animations === */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes float {
+    0%, 100% {
+        transform: translateY(0px) rotate(0deg);
+    }
+    50% {
+        transform: translateY(-20px) rotate(180deg);
+    }
+}
+
+@keyframes logoSpin {
+    from { transform: rotate(0deg) scale(0); }
+    to { transform: rotate(360deg) scale(1); }
+}
+
+/* === Floating elements supplÃ©mentaires (corrigÃ©s) === */
+.main-container::after {
+    content: '';
+    position: absolute;
+    top: 60%;
+    right: 15%;
+    width: 40px;
+    height: 40px;
+    background: var(--primary-gradient);
+    border-radius: 50%;
+    opacity: 0.1;
+    animation: float 6s ease-in-out infinite 2s;
+    z-index: -1;
+    pointer-events: none;
+}
+
+/* === Section visuelle === */
+.visual-section {
+    flex: 0 0 50%;
+    width: 50%;
+    background: var(--primary-gradient);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+    animation: slideInRight 0.8s ease-out;
+}
+
+.visual-content {
+    text-align: center;
+    color: white;
+    z-index: 2;
+    position: relative;
+}
+
+.visual-icon {
+    width: 100px;
+    height: 100px;
+    background: rgba(255,255,255,0.2);
+    border-radius: 25px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 1.5rem;
+    font-size: 2.5rem;
+    animation: floatVisual 3s ease-in-out infinite;
+    backdrop-filter: blur(10px);
+}
+
+@keyframes floatVisual {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-15px); }
+}
+
+.visual-title {
+    font-size: 2.2rem;
+    font-weight: 700;
+    margin-bottom: 1rem;
+    text-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.visual-subtitle {
+    font-size: 1.1rem;
+    opacity: 0.9;
+    margin-bottom: 2rem;
+}
+
+.features-list {
+    text-align: left;
+    max-width: 280px;
+    margin: 0 auto;
+}
+
+.feature-item {
+    display: flex;
+    align-items: center;
+    margin-bottom: 1rem;
+    font-size: 1rem;
+    animation: slideInRightFeature 0.6s ease-out;
+    animation-fill-mode: both;
+}
+
+.feature-item:nth-child(1) { animation-delay: 0.1s; }
+.feature-item:nth-child(2) { animation-delay: 0.2s; }
+.feature-item:nth-child(3) { animation-delay: 0.3s; }
+.feature-item:nth-child(4) { animation-delay: 0.4s; }
+
+@keyframes slideInRightFeature {
+    from {
+        transform: translateX(30px);
+        opacity: 0;
+    }
+    to {
+        transform: translateX(0);
+        opacity: 1;
+    }
+}
+
+.feature-icon {
+    width: 22px;
+    height: 22px;
+    background: rgba(255,255,255,0.2);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-right: 0.75rem;
+    font-size: 0.8rem;
+    backdrop-filter: blur(5px);
+}
+
+.visual-bg {
+    position: absolute;
+    width: 200%;
+    height: 200%;
+    background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="grid" width="10" height="10" patternUnits="userSpaceOnUse"><path d="M 10 0 L 0 0 0 10" fill="none" stroke="rgba(255,255,255,0.1)" stroke-width="1"/></pattern></defs><rect width="100" height="100" fill="url(%23grid)"/></svg>');
+    animation: move 14s linear infinite;
+    opacity: 0.6;
+}
+
+@keyframes move {
+    0% { transform: translate(0, 0); }
+    100% { transform: translate(-50px, -50px); }
+}
+
+.floating-particles {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    pointer-events: none;
+}
+
+.particle {
+    position: absolute;
+    width: 4px;
+    height: 4px;
+    background: rgba(255,255,255,0.3);
+    border-radius: 50%;
+    animation: floatParticle 15s linear infinite;
+}
+
+@keyframes floatParticle {
+    0% {
+        transform: translateY(100vh) rotate(0deg);
+        opacity: 0;
+    }
+    10% {
+        opacity: 1;
+    }
+    90% {
+        opacity: 1;
+    }
+    100% {
+        transform: translateY(-100px) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+@keyframes slideInRight {
+    from {
+        transform: translateX(100%);
+        opacity: 0;
+    }
+    to {
+        transform: translateX(0);
+        opacity: 1;
+    }
+}
+
+/* === Responsive Design === */
+@media (max-width: 1024px) {
+    .page-container {
+        flex-direction: column;
+    }
+    .form-container, .visual-section {
+        flex: 1;
+        width: 100%;
+        min-height: auto;
+        align-items: flex-start;
+        padding: 2rem 1rem;
+    }
+    .main-container {
+        margin-top: 2rem;
+    }
+    .visual-title { font-size: 1.8rem; }
+    .company-name { font-size: 1.8rem; }
+    .logo { width: 45px; height: 45px; }
+}
+
+@media (max-width: 768px) {
+    .form-container {
+        padding: 1.5rem;
+    }
+    .main-container {
+        width: 90%;
+        max-width: 380px;
+    }
+    .visual-section {
+        min-height: 400px;
+        padding: 2rem 1rem;
+    }
+    button[type="submit"] {
+        padding: 1.1rem 1.5rem;
+        font-size: 1rem;
+    }
+    .company-name { font-size: 1.6rem; }
+    .logo { width: 42px; height: 42px; }
+}
+
+@media (max-width: 480px) {
+    .form-container {
+        padding: 1rem;
+    }
+    .main-container {
+        padding: 1rem;
+        width: 100%;
+        margin: 0;
+    }
+    .logo { width: 38px; height: 38px; }
+    .company-name { font-size: 1.4rem; }
+    body::after, .main-container::after, .floating-particles {
+        display: none !important;
+    }
+}
+
+/* === Focus & Transitions === */
+input:focus, button:focus, a:focus {
+    outline: 2px solid var(--main-blue);
+    outline-offset: 2px;
+}
+
+input, button, a {
+    transition: all 0.3s ease;
+}

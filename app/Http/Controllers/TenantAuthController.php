@@ -51,8 +51,13 @@ class TenantAuthController extends Controller
             $subdomain = $tenant->subdomain;
             $token = Str::random(40);
 
-            // Stocker le token temporairement (ex: 2 minutes)
-            Cache::put('dashboard_token_' . $token, $tenant->id, now()->addMinutes(2));
+            // Stocker le token temporairement avec les données du tenant (ex: 2 minutes)
+            $tokenData = [
+                'tenant_id' => $tenant->id,
+                'subdomain' => $subdomain,
+                'email' => $tenant->email
+            ];
+            Cache::put('dashboard_token_' . $token, $tokenData, now()->addMinutes(2));
 
             // Rediriger avec le token dans l'URL
             $dashboardUrl = "https://$subdomain.cokitana.ddnsfree.com/dashboard?token=$token";
