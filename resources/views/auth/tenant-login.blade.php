@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Connexion - Cokitana</title>
-    <link rel="icon" type="image/png" href="{{ asset('logo.webp') }}">
+    <link rel="icon" type="image/webp" href="{{ asset('logo.webp') }}">
     <link href="https://fonts.googleapis.com/css?family=Montserrat:400,600,700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="{{ asset('css/tenant-login.css') }}">
 </head>
@@ -16,7 +16,7 @@
             <div class="main-container">
                 <!-- Section Brand (Logo + Nom) -->
                 <div class="brand-section">
-                    <img src="https://cokitana.ddnsfree.com/logo.webp" alt="cokitana logo" class="logo">
+                    <img src="https://cokitana.ddnsfree.com/logo.webp" alt="Logo Cokitana" class="logo">
                     <span class="company-name">Cokitana</span>
                 </div>
 
@@ -56,7 +56,8 @@
                                    placeholder="john@exemple.com" 
                                    value="{{ old('email') }}" 
                                    required>
-                            <div class="input-icon">✉️</div>
+
+<div class="info-icon">✉️</div>
                         </div>
                         @if($errors->has('email'))
                             <div class="field-error">{{ $errors->first('email') }}</div>
@@ -72,11 +73,10 @@
                                    class="form-control"
                                    placeholder="••••••••" 
                                    required>
-                            <!-- Bouton fixe pour éviter d'être supprimé -->
                             <button type="button" 
                                     id="togglePassword" 
                                     title="Afficher le mot de passe" 
-                                    aria-label="Afficher le mot de passe" 
+                                    aria-label="Afficher le mot de passe"
                                     style="padding:0; margin:0; border:none; background:transparent;">
                                 <svg xmlns="http://www.w3.org/2000/svg" 
                                      width="18" 

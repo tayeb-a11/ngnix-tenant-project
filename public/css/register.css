@@ -335,7 +335,7 @@ button[type="submit"] {
     color: #fff;
     border: none;
     border-radius: 12px;
-    padding: 0.7rem 1.5rem;
+    padding: 0.55rem 1.5rem;
     font-size: 0.95rem;
     font-weight: 700;
     font-family: 'Montserrat', sans-serif;
@@ -343,7 +343,7 @@ button[type="submit"] {
     box-shadow: 0 6px 20px rgba(82, 115, 248, 0.4);
     transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
     letter-spacing: 0.5px;
-    margin-bottom: 0.8rem;
+    margin-bottom: 0.1rem;
     position: relative;
     overflow: hidden;
 }

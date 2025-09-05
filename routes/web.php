@@ -18,6 +18,7 @@ Route::get('/register/tenant/success', [TenantRegistrationController::class, 'sh
 Route::post('/check-tenant-exists', [TenantRegistrationController::class, 'checkTenantExists'])
     ->name('tenant.check.exists')
     ->middleware(['web']);
+
 Route::get('/test-key', function () {
     return config('app.key');
 });
@@ -27,11 +28,19 @@ Route::get('/log-test', function () {
     return 'ok';
 });
 
+// Routes d'authentification tenant
 Route::get('/tenant/login', [TenantAuthController::class, 'showLoginForm'])->name('tenant.login');
 Route::post('/tenant/login', [TenantAuthController::class, 'login'])->name('tenant.login.submit');
 Route::get('/tenant/subscription-expired', function () {
     return view('auth.tenant-subscription-expired');
 })->name('tenant.subscription.expired');
+
+// Route pour l'admin panel (redirection après authentification admin)
+Route::get('/admin-panel', function () {
+    // Redirection vers l'application admin Laravel séparée
+    return redirect()->away('https://cokitana.ddnsfree.com/admin');
+});
+
 // À la fin de votre fichier web.php, ajoutez :
 Route::get('/debug-tenant', function () {
     try {
@@ -70,6 +79,7 @@ Route::get('/debug-tenant', function () {
         echo "<pre>" . $e->getTraceAsString() . "</pre>";
     }
 });
+
 // Test spécifique de votre route
 Route::get('/debug-registration-form', function (Request $request) {
     try {

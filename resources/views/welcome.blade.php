@@ -3,20 +3,20 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Cokitana - Transform Your Business</title>
-    <link rel="icon" type="image/png" href="{{ asset('logo.webp') }}">
+    <title>Cokitana - Transformez Votre Entreprise</title>
+    <link rel="icon" type="image/webp" href="{{ asset('logo.webp') }}">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="{{ asset('css/home.css') }}">
 </head>
 <body>
-    <!-- Network Status Indicator -->
+    <!-- Indicateur de statut réseau -->
     <div id="network-status" class="network-status"></div>
 
-    <!-- Header -->
+    <!-- En-tête -->
     <header class="header">
         <div class="header-content">
             <div class="logo-section">
-                <img src="{{ asset('logo.webp') }}" alt="Cokitana Logo" class="logo-image">
+                <img src="{{ asset('logo.webp') }}" alt="Logo Cokitana" class="logo-image">
                 <span class="company-name">Cokitana</span>
             </div>
             <nav>
@@ -30,7 +30,7 @@
                 <button class="btn-login" onclick="window.location.href='/tenant/login'">Login</button>
                 <button class="btn-subscribe" onclick="window.location.href='/register/tenant'">Subscribe</button>
             </div>
-            <button class="menu-toggle" aria-label="Toggle navigation">
+            <button class="menu-toggle" aria-label="Ouvrir le menu">
                 <span class="menu-icon">☰</span>
                 <span class="close-icon">✕</span>
             </button>
@@ -44,13 +44,13 @@
                 </nav>
                 <div class="mobile-buttons">
                     <button class="btn-login" onclick="window.location.href='/tenant/login'">Login</button>
-                    <button class="btn-subscribe" onclick="window.location.href='/register/tenant'">Subscribe</button>
+                    <button class="btn-subscribe" onclick="window.location.href='/register/tenant'">S'abonner</button>
                 </div>
             </div>
         </div>
     </header>
 
-    <!-- Hero Section -->
+    <!-- Section Hero -->
     <section class="hero-section" id="home">
         <div class="animated-mesh"></div>
         <div class="orb orb-1"></div>
@@ -61,49 +61,48 @@
             <div class="hero-text">
                 <h1 class="hero-title">Transformez Votre Entreprise Avec <span class="highlight">Des Solutions Modernes</span></h1>
                 <p class="hero-subtitle">Élevez votre présence digitale avec une technologie de pointe et un design innovant qui évolue avec vos ambitions.</p>
-                <div class="hero-buttons">
-                    <button class="btn-primary" onclick="window.location.href='/register/tenant'">Start Free Trial</button>
-                    <button class="btn-secondary" onclick="document.getElementById('projects').scrollIntoView({behavior: 'smooth'})">View Projects</button>
-                </div>
+                <!-- Boutons supprimés -->
             </div>
             <div class="hero-visual">
                 <div class="hero-image">
-                    <img src="https://cokitana.com/assets/img/portfolio/website%203.png" alt="Dashboard ERP">
+                    <img src="https://cokitana.com/assets/img/portfolio/website%203.png" alt="Tableau de bord ERP" loading="lazy">
                 </div>
                 <div class="hero-image">
-                    <img src="https://toutpourleresto.fr/wp-content/uploads/2023/05/demo-site-internet-professionnel.png" alt="Restaurant POS">
+                    <img src="https://toutpourleresto.fr/wp-content/uploads/2023/05/demo-site-internet-professionnel.png" alt="Système POS Restaurant" loading="lazy">
                 </div>
                 <div class="hero-image">
-                    <img src="https://www.divalto.com/app/uploads/2023/08/integration-mockup-stock-divalto-infinity-1600x900.webp" alt="Analytics E-commerce">
+                    <img src="https://www.divalto.com/app/uploads/2023/08/integration-mockup-stock-divalto-infinity-1600x900.webp" alt="Analytique E-commerce" loading="lazy">
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- Projects Section -->
+    <!-- Section Projets -->
     <section class="projects-section fade-in" id="projects">
         <div class="section-container">
             <div class="section-header">
-                <h2 class="section-title">Featured Projects</h2>
-                <p class="section-subtitle">Transform your vision into reality with our cutting-edge solutions</p>
+                <h2 class="section-title">Projets Disponible</h2>
+                <p class="section-subtitle">Transformez votre vision en réalité avec nos solutions innovantes</p>
             </div>
             <div class="projects-grid">
                 @foreach($projets as $index => $projet)
                 <div class="project-card">
                     <div class="project-image">
-                        @if($index == 0)
-                            <img src="https://www.divalto.com/app/uploads/2023/08/integration-mockup-stock-divalto-infinity-1600x900.webp" alt="{{ $projet->nom_projet }}" class="card-image">
-                        @elseif($index == 1)
-                            <img src="https://cokitana.com/assets/img/portfolio/website%203.png" alt="{{ $projet->nom_projet }}" class="card-image">
-                        @else
-                            <img src="https://toutpourleresto.fr/wp-content/uploads/2023/05/demo-site-internet-professionnel.png" alt="{{ $projet->nom_projet }}" class="card-image">
-                        @endif
+                        @php
+                            $imageUrls = [
+                                'https://www.divalto.com/app/uploads/2023/08/integration-mockup-stock-divalto-infinity-1600x900.webp',
+                                'https://cokitana.com/assets/img/portfolio/website%203.png',
+                                'https://toutpourleresto.fr/wp-content/uploads/2023/05/demo-site-internet-professionnel.png'
+                            ];
+                            $url = $imageUrls[$index % 3];
+                        @endphp
+                        <img src="{{ $url }}" alt="{{ $projet->nom_projet }}" class="card-image" loading="lazy">
                     </div>
                     <div class="project-content">
                         <div class="project-tags">
                             @if($index == 0)
                                 <span class="tag tag-saas">SaaS</span>
-                                <span class="tag tag-ai">AI-Powered</span>
+                                <span class="tag tag-ai">IA Intégrée</span>
                             @elseif($index == 1)
                                 <span class="tag tag-mobile">Mobile</span>
                                 <span class="tag tag-ecommerce">Commerce</span>
@@ -113,8 +112,11 @@
                             @endif
                         </div>
                         <h3 class="project-title">{{ $projet->nom_projet }}</h3>
-                        <p class="project-description">{{ $projet->description ?? 'Discover this innovative solution designed to scale your business.' }}</p>
-                        <button class="project-button" onclick="window.location.href='{{ route('tenant.register', ['projet_id' => $projet->id]) }}'">Try for Free</button>
+                        <p class="project-description">{{ $projet->description ?? 'Découvrez cette solution innovante conçue pour faire croître votre entreprise.' }}</p>
+                        <button class="project-button" 
+                                onclick="window.location.href='{{ route('tenant.register', ['projet_id' => $projet->id]) }}'">
+                            Essayer Gratuitement
+                        </button>
                     </div>
                 </div>
                 @endforeach
@@ -122,7 +124,7 @@
         </div>
     </section>
 
-    <!-- CTA Section -->
+    <!-- Section CTA -->
     <section class="cta-section">
         <div class="cta-container">
             <div class="cta-content">
@@ -143,7 +145,7 @@
         </div>
     </section>
 
-    <!-- Contact Section -->
+    <!-- Section Contact -->
     <section id="contact" class="contact-section">
         <div class="contact-container">
             <div class="contact-info">
@@ -159,7 +161,7 @@
                     <div class="info-icon">📞</div>
                     <div class="info-content">
                         <h4>Téléphone</h4>
-                        <p>+216 12 345 678</p>
+                        <p>+216 24 786 576</p>
                     </div>
                 </div>
                 <div class="info-item">
@@ -170,7 +172,7 @@
                     </div>
                 </div>
                 <div class="info-item">
-                    <div class="info-icon">🕒</div>
+                    <div class="info-icon">⏰</div>
                     <div class="info-content">
                         <h4>Horaires</h4>
                         <p>Lun - Ven : 8h30 - 17h30</p>
@@ -179,8 +181,8 @@
             </div>
             <div class="contact-form-container">
                 <h3>Envoyez-nous un message</h3>
-                <div class="success-message" id="success-message">✅ Votre message a été envoyé avec succès!</div>
-                <div class="error-message" id="error-message">❌ Une erreur s'est produite lors de l'envoi du message.</div>
+                <div class="success-message" id="success-message">✅ Votre message a été envoyé avec succès !</div>
+                <div class="error-message" id="error-message">❌ Une erreur s'est produite. Veuillez réessayer.</div>
                 <form id="contact-form">
                     <div class="form-row">
                         <div class="form-group">
@@ -201,10 +203,11 @@
                             <label for="subject">Sujet *</label>
                             <select id="subject" name="subject" required>
                                 <option value="">Sélectionnez un sujet</option>
-                                <option value="ERP System">ERP System</option>
-                                <option value="Restaurant POS">Restaurant POS</option>
-                                <option value="E-commerce Platform">E-commerce Platform</option>
-                                <option value="Autre">Autre</option>
+                                @if(isset($projets) && $projets->count() > 0)
+                                    @foreach($projets as $projet)
+                                        <option value="{{ $projet->nom_projet }}">{{ $projet->nom_projet }}</option>
+                                    @endforeach
+                                @endif
                             </select>
                         </div>
                     </div>
@@ -220,8 +223,10 @@
         </div>
     </section>
 
-    <!-- Footer -->
-    <footer class="footer">
+    <!-- Pied de page avec style CTA -->
+    <footer class="footer cta-style">
+        <div class="footer-background-effects"></div>
+        <div class="footer-patterns"></div>
         <div class="footer-content">
             <div class="footer-brand">
                 <div class="footer-logo">
@@ -230,10 +235,10 @@
                 </div>
                 <p class="footer-description">Nous aidons les entreprises à innover, croître et réussir.</p>
                 <div class="social-links">
-                    <a href="#" class="social-link">📱</a>
-                    <a href="#" class="social-link">📧</a>
-                    <a href="#" class="social-link">💼</a>
-                    <a href="#" class="social-link">📷</a>
+                    <a href="#" class="social-link" aria-label="Facebook">📱</a>
+                    <a href="#" class="social-link" aria-label="Twitter">📣</a>
+                    <a href="#" class="social-link" aria-label="LinkedIn">💼</a>
+                    <a href="#" class="social-link" aria-label="Instagram">📷</a>
                 </div>
             </div>
             <div class="footer-section">
@@ -256,13 +261,21 @@
             </div>
             <div class="footer-section">
                 <h4>Contact & Localisation</h4>
-                <div style="color: #94a3b8; font-size: 0.9rem; line-height: 1.6; margin-bottom: 1.5rem;">
-                    <p><strong style="color: white;">📍 Adresse:</strong><br>Route mahdia, Sakiet Eddaier 3011<br>Sfax, Tunisie</p>
-                    <p><strong style="color: white;">📧 Email:</strong> <a href="mailto:contact@cokitana.com" style="color: #60a5fa;">contact@cokitana.com</a></p>
-                    <p><strong style="color: white;">📞 Téléphone:</strong> +216 12 345 678</p>
+                <div style="color: rgba(255, 255, 255, 0.9); font-size: 0.9rem; line-height: 1.6; margin-bottom: 1.5rem;">
+                    <p><strong style="color: white;">📍 Adresse :</strong><br>Route Mahdia, Sakiet Eddaier 3011<br>Sfax, Tunisie</p>
+                    <p><strong style="color: white;">✉️ Email :</strong> <a href="mailto:contact@cokitana.com" style="color: rgba(255, 255, 255, 0.9);">contact@cokitana.com</a></p>
+                    <p><strong style="color: white;">📞 Téléphone :</strong> +216 24 786 576</p>
                 </div>
                 <div class="footer-map">
-                    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3283.2106814842777!2d10.760120976204928!3d34.74071047292051!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x13002cdc5a4b5c6b%3A0x3b5f4e5d1a4e9f7!2sSfax%2C%20Tunisia!5e0!3m2!1sen!2sus!4v1647123456789!5m2!1sen!2sus" allowfullscreen loading="lazy" title="Localisation à Sfax"></iframe>
+                    <iframe 
+                        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3283.2106814842777!2d10.760120976204928!3d34.74071047292051!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x13002cdc5a4b5c6b%3A0x3b5f4e5d1a4e9f7!2sSfax%2C%20Tunisia!5e0!3m2!1sfr!2stn!4v1647123456789!5m2!1sfr!2stn" 
+                        width="100%" 
+                        height="200" 
+                        style="border:0; border-radius: 8px;" 
+                        allowfullscreen="" 
+                        loading="lazy" 
+                        title="Localisation à Sfax, Tunisie">
+                    </iframe>
                 </div>
             </div>
         </div>
@@ -276,7 +289,7 @@
         </div>
     </footer>
 
-    <!-- EmailJS Script -->
+    <!-- Script EmailJS -->
     <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
     <script src="{{ asset('js/home.js') }}"></script>
 </body>

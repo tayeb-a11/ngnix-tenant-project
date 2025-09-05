@@ -148,7 +148,6 @@
             init() {
                 this.form.addEventListener('submit', (e) => this.handleSubmit(e));
                 this.setupFormValidation();
-                this.setupCharacterCounter();
                 this.setupPhoneFormatting();
                 this.setupEmailSuggestions();
             }
@@ -191,7 +190,6 @@
 
                     this.showSuccess();
                     this.form.reset();
-                    this.updateCharCounter();
                     this.createConfetti();
 
                 } catch (error) {
@@ -291,50 +289,6 @@
                 }
             }
 
-            setupCharacterCounter() {
-                const messageTextarea = document.getElementById('message');
-                const maxLength = 1000;
-                
-                const charCounter = document.createElement('div');
-                charCounter.className = 'char-counter';
-                charCounter.style.cssText = `
-                    text-align: right;
-                    font-size: 0.8rem;
-                    font-weight: 600;
-                    margin-top: 0.6rem;
-                    padding: 0.4rem;
-                    border-radius: 6px;
-                    background: rgba(248, 250, 252, 0.8);
-                    border: 1px solid rgba(226, 232, 240, 0.5);
-                `;
-                messageTextarea.parentNode.appendChild(charCounter);
-                
-                const updateCounter = () => {
-                    const current = messageTextarea.value.length;
-                    const remaining = maxLength - current;
-                    const percentage = (current / maxLength) * 100;
-                    
-                    charCounter.innerHTML = `
-                        <div style="display: flex; justify-content: space-between; align-items: center;">
-                            <span>${current}/${maxLength} caractÃ¨res</span>
-                            <div style="width: 50px; height: 3px; background: #e5e7eb; border-radius: 2px; overflow: hidden;">
-                                <div style="width: ${Math.min(percentage, 100)}%; height: 100%; background: ${
-                                    percentage > 90 ? '#ef4444' : 
-                                    percentage > 75 ? '#f59e0b' : '#10b981'
-                                }; transition: all 0.3s ease; border-radius: 2px;"></div>
-                            </div>
-                        </div>
-                    `;
-                    
-                    charCounter.style.color = percentage > 90 ? '#ef4444' : 
-                                            percentage > 75 ? '#f59e0b' : '#64748b';
-                };
-                
-                this.updateCharCounter = updateCounter;
-                messageTextarea.setAttribute('maxlength', maxLength);
-                messageTextarea.addEventListener('input', updateCounter);
-                updateCounter();
-            }
 
             setupPhoneFormatting() {
                 const phoneInput = document.getElementById('phone');
