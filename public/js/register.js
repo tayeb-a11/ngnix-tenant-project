@@ -248,3 +248,84 @@ document.addEventListener('DOMContentLoaded', function() {
     console.log('Formulaire d\'inscription tenant initialisé');
     console.log('CSRF Token:', document.querySelector('meta[name="csrf-token"]')?.getAttribute('content') ? 'Présent' : 'Manquant');
 });
+// REMPLACER la section du toggle password dans votre register.js par ce code :
+
+// ✅ Gestion du toggle mot de passe - CORRECTION
+const togglePassword = document.getElementById('togglePassword');
+const togglePasswordConfirm = document.getElementById('togglePasswordConfirm');
+let isPasswordVisible = false;
+let isPasswordConfirmVisible = false;
+
+function setEyeOpen(svgElement) {
+    svgElement.innerHTML = `
+        <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" stroke="currentColor" stroke-width="2" fill="none"/>
+        <circle cx="12" cy="12" r="3" stroke="currentColor" stroke-width="2"/>
+    `;
+}
+
+function setEyeClosed(svgElement) {
+    svgElement.innerHTML = `
+        <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24" stroke="currentColor" stroke-width="2" fill="none"/>
+        <line x1="1" y1="1" x2="23" y2="23" stroke="currentColor" stroke-width="2"/>
+    `;
+}
+
+// Initialiser et gérer le toggle pour le mot de passe principal
+if (togglePassword) {
+    const svg = togglePassword.querySelector('svg');
+    if (svg) {
+        setEyeOpen(svg);
+        console.log('Toggle password principal initialisé');
+
+        togglePassword.addEventListener('click', function (e) {
+            e.preventDefault();
+            e.stopPropagation();
+            console.log('Click sur toggle password principal');
+            
+            // ✅ CORRECTION : Récupérer l'élément à chaque click
+            const passwordField = document.getElementById('admin_password');
+            if (passwordField) {
+                isPasswordVisible = !isPasswordVisible;
+                passwordField.type = isPasswordVisible ? 'text' : 'password';
+                isPasswordVisible ? setEyeClosed(svg) : setEyeOpen(svg);
+                passwordField.focus();
+            } else {
+                console.error('Champ admin_password non trouvé');
+            }
+        });
+    } else {
+        console.error('SVG non trouvé dans togglePassword');
+    }
+} else {
+    console.error('togglePassword non trouvé');
+}
+
+// Initialiser et gérer le toggle pour la confirmation du mot de passe
+if (togglePasswordConfirm) {
+    const svgConfirm = togglePasswordConfirm.querySelector('svg');
+    if (svgConfirm) {
+        setEyeOpen(svgConfirm);
+        console.log('Toggle password confirmation initialisé');
+
+        togglePasswordConfirm.addEventListener('click', function (e) {
+            e.preventDefault();
+            e.stopPropagation();
+            console.log('Click sur toggle password confirmation');
+            
+            // ✅ CORRECTION : Récupérer l'élément à chaque click
+            const passwordConfirmField = document.getElementById('admin_password_confirmation');
+            if (passwordConfirmField) {
+                isPasswordConfirmVisible = !isPasswordConfirmVisible;
+                passwordConfirmField.type = isPasswordConfirmVisible ? 'text' : 'password';
+                isPasswordConfirmVisible ? setEyeClosed(svgConfirm) : setEyeOpen(svgConfirm);
+                passwordConfirmField.focus();
+            } else {
+                console.error('Champ admin_password_confirmation non trouvé');
+            }
+        });
+    } else {
+        console.error('SVG non trouvé dans togglePasswordConfirm');
+    }
+} else {
+    console.error('togglePasswordConfirm non trouvé');
+}

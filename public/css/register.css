@@ -701,3 +701,47 @@ input:focus, button:focus, a:focus, select:focus {
 input, button, a, select {
     transition: all 0.3s ease;
 }
+/* AJOUTER ces styles à votre fichier register.css */
+
+/* Style pour les boutons toggle password */
+.input-wrapper {
+    position: relative;
+}
+
+.input-wrapper button[id^="togglePassword"] {
+    position: absolute;
+    right: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    padding: 0;
+    margin: 0;
+    border: none;
+    background: transparent;
+    cursor: pointer;
+    color: #6c757d;
+    transition: color 0.3s ease;
+    z-index: 10;
+}
+
+.input-wrapper button[id^="togglePassword"]:hover {
+    color: #495057;
+}
+
+.input-wrapper button[id^="togglePassword"]:focus {
+    outline: none;
+    color: #1677ff;
+}
+
+.input-wrapper button[id^="togglePassword"] svg {
+    transition: all 0.3s ease;
+}
+
+.input-wrapper button[id^="togglePassword"]:hover svg {
+    transform: scale(1.1);
+}
+
+/* Ajuster le padding du champ input pour laisser de la place au bouton */
+.input-wrapper input[type="password"],
+.input-wrapper input[type="text"] {
+    padding-right: 45px !important;
+}

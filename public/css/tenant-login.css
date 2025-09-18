@@ -88,19 +88,19 @@ body::after {
     align-items: center;
     justify-content: center;
     gap: 15px;
-    margin-bottom: 1.5rem;
+    margin-bottom: 8px;
     animation: fadeInUp 0.8s ease-out;
 }
 
 .logo {
-    width: 50px;
-    height: 50px;
+    width: 35px;
+    height: 35px;
     border-radius: 15px;
     object-fit: contain;
 }
 
 .company-name {
-    font-size: 2rem;
+    font-size: 1.4rem;
     font-weight: 900;
     color: #1a202c;
     letter-spacing: 1px;
@@ -122,7 +122,7 @@ body::after {
 }
 
 .main-container h1 {
-    font-size: 1.5rem;
+    font-size: 1.3rem;
     font-weight: 800;
     color: #1a202c;
     text-align: center;
@@ -188,11 +188,12 @@ form {
 }
 
 .form-control {
+    height : 35px;
     width: 100%;
     padding: 0.75rem 3rem 0.75rem 1rem;
     border: 1px solid #1677ff;
     border-radius: 12px;
-    font-size: 1rem;
+    font-size: 0.8rem;
     font-family: 'Montserrat', sans-serif;
     transition: all 0.3s ease;
     background: white;
@@ -340,15 +341,15 @@ button[type="submit"] {
     color: #fff;
     border: none;
     border-radius: 16px;
-    padding: 0.875rem 2rem;
-    font-size: 1.1rem;
+    padding: 0.55rem 1.5rem;
+    font-size: 0.95rem;
     font-weight: 700;
     font-family: 'Montserrat', sans-serif;
     cursor: pointer;
     box-shadow: 0 8px 24px rgba(82, 115, 248, 0.4);
     transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
     letter-spacing: 0.5px;
-    margin-bottom: 1.5rem;
+    margin-bottom: 10px;
     position: relative;
     overflow: hidden;
 }
@@ -692,9 +693,9 @@ button[type="submit"]:active {
     .main-container {
         margin-top: 2rem;
     }
-    .visual-title { font-size: 1.8rem; }
-    .company-name { font-size: 1.8rem; }
-    .logo { width: 45px; height: 45px; }
+    .visual-title { font-size: 1.4rem; }
+    .company-name { font-size: 1.4rem; }
+    .logo { width: 35px; height: 35px; }
 }
 
 @media (max-width: 768px) {
@@ -713,7 +714,7 @@ button[type="submit"]:active {
         padding: 1.1rem 1.5rem;
         font-size: 1rem;
     }
-    .company-name { font-size: 1.6rem; }
+    .company-name { font-size: 1.4rem; }
     .logo { width: 42px; height: 42px; }
 }
 

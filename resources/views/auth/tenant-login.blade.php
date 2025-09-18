@@ -55,10 +55,8 @@
                                    class="form-control"
                                    placeholder="john@exemple.com" 
                                    value="{{ old('email') }}" 
-                                   required>
-
-<div class="info-icon">✉️</div>
-                        </div>
+                                   required >
+</div>
                         @if($errors->has('email'))
                             <div class="field-error">{{ $errors->first('email') }}</div>
                         @endif

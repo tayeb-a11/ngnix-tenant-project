@@ -45,7 +45,7 @@
                     @endphp
                     @if($selectedProjet)
                     <div class="selected-project-info">
-                        <div class="info-icon">ℹ️</div>
+                        <div class="info-icon"></div>
                         <div class="info-content">
                             <strong>Projet sélectionné:</strong> {{ $selectedProjet->nom_projet }}
                             <p>{{ $selectedProjet->description ?? 'Projet prêt à être déployé dans votre espace.' }}</p>
@@ -62,7 +62,7 @@
                         <div class="input-wrapper">
                             <input type="text" id="company_name" name="company_name" class="form-control" 
                                    placeholder="Ma Super Entreprise" value="{{ old('company_name') }}" required>
-                            <div class="input-icon">🏢</div>
+                            <div class="input-icon"></div>
                         </div>
                         <div class="validation-message" id="companyValidation"></div>
                     </div>
@@ -79,7 +79,7 @@
                                     </option>
                                 @endforeach
                             </select>
-                            <div class="input-icon">📁</div>
+                            <div class="input-icon"></div>
                             
                             @if(isset($projet_id) && $projet_id)
                                 <input type="hidden" name="projet_id" value="{{ $projet_id }}">
@@ -98,7 +98,7 @@
                         <div class="input-wrapper">
                             <input type="text" id="admin_name" name="admin_name" class="form-control" 
                                    placeholder="John Doe" value="{{ old('admin_name') }}" required>
-                            <div class="input-icon">👤</div>
+                            <div class="input-icon"></div>
                         </div>
                     </div>
 
@@ -107,33 +107,68 @@
                         <div class="input-wrapper">
                             <input type="email" id="admin_email" name="admin_email" class="form-control" 
                                    placeholder="john@example.com" value="{{ old('admin_email') }}" required>
-                            <div class="input-icon">✉️</div>
+                            <div class="input-icon"></div>
                         </div>
                     </div>
 
-                    <div class="form-group">
-                        <label for="admin_password" class="required">Mot de passe</label>
-                        <div class="input-wrapper">
-                            <input type="password" id="admin_password" name="admin_password" class="form-control" 
-                                   placeholder="••••••••" required>
-                            <div class="input-icon">🔒</div>
-                        </div>
-                        <div class="form-help">Min 8 caractères, majuscules, minuscules et chiffres</div>
-                    </div>
+<!-- Champ Mot de passe -->
+<div class="form-group">
+    <label for="admin_password" class="required">Mot de passe</label>
+    <div class="input-wrapper">
+        <input type="password" id="admin_password" name="admin_password" class="form-control" 
+               placeholder="••••••••" required>
+        <button type="button" 
+                id="togglePassword" 
+                title="Afficher le mot de passe" 
+                aria-label="Afficher le mot de passe"
+                style="padding:0; margin:0; border:none; background:transparent; position: absolute; right: 12px; top: 50%; transform: translateY(-50%); cursor: pointer; color: #6c757d;">
+            <svg xmlns="http://www.w3.org/2000/svg" 
+                 width="18" 
+                 height="18" 
+                 viewBox="0 0 24 24" 
+                 fill="none" 
+                 stroke="currentColor" 
+                 stroke-width="2" 
+                 stroke-linecap="round" 
+                 stroke-linejoin="round">
+                <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                <circle cx="12" cy="12" r="3"></circle>
+            </svg>
+        </button>
+    </div>
+    <div class="form-help">Min 8 caractères, majuscules, minuscules et chiffres</div>
+</div>
 
-                    <div class="form-group">
-                        <label for="admin_password_confirmation" class="required">Confirmez le mot de passe</label>
-                        <div class="input-wrapper">
-                            <input type="password" id="admin_password_confirmation" name="admin_password_confirmation" 
-                                   class="form-control" placeholder="••••••••" required>
-                            <div class="input-icon">🔒</div>
-                        </div>
-                        <div class="validation-message" id="passwordValidation"></div>
-                    </div>
-
+<!-- Champ Confirmation mot de passe -->
+<div class="form-group">
+    <label for="admin_password_confirmation" class="required">Confirmez le mot de passe</label>
+    <div class="input-wrapper">
+        <input type="password" id="admin_password_confirmation" name="admin_password_confirmation" 
+               class="form-control" placeholder="••••••••" required>
+        <button type="button" 
+                id="togglePasswordConfirm" 
+                title="Afficher le mot de passe" 
+                aria-label="Afficher le mot de passe"
+                style="padding:0; margin:0; border:none; background:transparent; position: absolute; right: 12px; top: 50%; transform: translateY(-50%); cursor: pointer; color: #6c757d;">
+            <svg xmlns="http://www.w3.org/2000/svg" 
+                 width="18" 
+                 height="18" 
+                 viewBox="0 0 24 24" 
+                 fill="none" 
+                 stroke="currentColor" 
+                 stroke-width="2" 
+                 stroke-linecap="round" 
+                 stroke-linejoin="round">
+                <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                <circle cx="12" cy="12" r="3"></circle>
+            </svg>
+        </button>
+    </div>
+    <div class="validation-message" id="passwordValidation"></div>
+</div>
                     <button type="submit" id="submitBtn">
                         <div class="btn-content">
-                            <span id="btnText">🚀 Créer mon Espace</span>
+                            <span id="btnText">Créer mon Espace</span>
                             <div class="spinner" id="btnSpinner" style="display: none;"></div>
                         </div>
                     </button>
@@ -142,7 +177,7 @@
                     <div class="login-actions">
                         <a href="{{ route('tenant.login') }}" class="login-btn">
                             <div class="btn-content">
-                                <span>🔐 Se connecter</span>
+                                <span> Se connecter</span>
                             </div>
                         </a>
                     </div>
